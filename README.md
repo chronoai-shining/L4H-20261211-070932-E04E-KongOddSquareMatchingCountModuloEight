@@ -11,7 +11,7 @@ $$
 
 ## Source or original work
 
-Seok Hyun Byun and Wayne Goddard, A Note on One-Hole Domino Tilings of Squares and Rectangles, arXiv:2502.05918v2, 3 June 2025. Section Two, page Four, Conjecture One, attributed there to Yong Kong.
+Seok Hyun Byun and Wayne Goddard, A Note on One-Hole Domino Tilings of Squares and Rectangles, arXiv:2502.05918v2 (3 June 2025), Section 2, p. 4, Conjecture 1. They state this precise modulo-eight question while discussing Yong Kong’s earlier conjectures.
 
 ## Definitions and assumptions
 
@@ -21,11 +21,11 @@ Let $k$ be a nonnegative integer. The square grid has $(2k+1)\times(2k+1)$ cells
 
 Authors: Seok Hyun Byun, Wayne Goddard
 
-Location: Section Two, page four, Conjecture One of the June 2025 arXiv revision, where Byun and Goddard explicitly formulate the modulo-eight statement as a consequence of Yong Kong’s stronger conjecture.
+Location: arXiv:2502.05918v2, Section 2, p. 4, Conjecture 1. The numbered statement follows the discussion of Yong Kong’s earlier conjectures.
 
-Yong Kong posed the stronger modulo-twenty-four conjecture in 2006. Byun and Goddard explicitly formulated the weaker modulo-eight statement as Conjecture One, established oddness and gave the reduction in Theorem Three. Qihang Wang proved the additional fixed-hole divisibility and its implication for the weaker congruence.
+Yong Kong’s earlier work is the historical source. Byun and Goddard wrote the exact modulo-eight question and gave the reduction in Theorem 3. In his independent 2026 paper, Qihang Wang supplied the required extra fixed-hole divisibility in Theorem 2.2 and applied the reduction in Section 8.
 
-Previous manuscript commit: `012b806fd6ae4d853dd11cf0535eee1767a1105d`
+Previous manuscript commit: `bbf5481f94e08200ae25ef2498e3f59690a66898`
 
 ## 中文题面
 
@@ -35,6 +35,10 @@ Previous manuscript commit: `012b806fd6ae4d853dd11cf0535eee1767a1105d`
 $$
 a(2k+1)=2^k c_k ,\qquad c_k\equiv 1\pmod{8}
 $$
+
+## 中文来源说明
+
+Seok Hyun Byun 与 Wayne Goddard，《A Note on One-Hole Domino Tilings of Squares and Rectangles》，arXiv:2502.05918v2（2025 年 6 月 3 日），第 2 节第 4 页猜想 1。两位作者在讨论 Yong Kong 的早期猜想时写出本题的精确模 8 表述。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
