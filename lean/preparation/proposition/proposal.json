@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a nonnegative integer.",
+      "id": "universal-k",
+      "lean_fragment": "∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The square grid has $(2k+1)\\times(2k+1)$ cells, with an edge between any two cells sharing a side.",
+      "id": "odd-square",
+      "lean_fragment": "let Cell := Fin (2 * k + 1) × Fin (2 * k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an edge between any two cells sharing a side.",
+      "id": "side-adjacency",
+      "lean_fragment": "Adj := fun a b =>\n          (a.val.1.val = b.val.1.val ∧\n            (a.val.2.val + 1 = b.val.2.val ∨ b.val.2.val + 1 = a.val.2.val)) ∨\n          (a.val.2.val = b.val.2.val ∧\n            (a.val.1.val + 1 = b.val.1.val ∨ b.val.1.val + 1 = a.val.1.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A near-perfect matching is a set of edges that covers every vertex exactly once except for a single unmatched vertex.",
+      "id": "fixed-hole",
+      "lean_fragment": "let puncturedGrid (hole : Cell) : SimpleGraph {v : Cell // v ≠ hole} :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(2k+1)$ for the total number of near-perfect matchings of the grid, with every possible position of the unmatched vertex included.",
+      "id": "total-count",
+      "lean_fragment": "let total := Nat.card (Σ hole : Cell,\n      {matching : (puncturedGrid hole).Subgraph // matching.IsPerfectMatching})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\geq 0$, is there a nonnegative integer $c_k$ such that\n$$\na(2k+1)=2^k c_k \\qquad\\text{and}\\qquad c_k\\equiv 1\\pmod{8}?\n$$",
+      "id": "factorization-and-residue",
+      "lean_fragment": "∃ coefficient : ℕ, total = 2 ^ k * coefficient ∧ coefficient % 8 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-baa1912f9b5a4e1a3a75e41e6959ca98a818c475",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 1, on p. 4 of arXiv:2502.05918v2, asks whether this integer always has residue 1 modulo 8. Wang’s Theorem 2.2 and Section 8, combined with the v2 Theorem 3 and the elementary one-cell case, establish the full statement.",
+      "credit": "Yong Kong’s 2006 work is the historical source, including the stronger parity-dependent modulo-24 conjecture. Seok Hyun Byun and Wayne Goddard give the precise modulo-8 formulation and its reduction. Qihang Wang supplies the additional fixed-hole divisibility and draws the total-count consequence in his 2026 preprint, DOI 10.5281/zenodo.22088828. Tenner’s centered-hole result enters through the reduction.",
+      "motivation": "Single-vacancy domino tilings of an odd square are near-perfect matchings of its cell graph. Kong studied the total over all vacancy positions, and Byun and Goddard proved that dividing this total by the prescribed power of two gives an odd integer.",
+      "statement": "Let $k$ be a nonnegative integer. The square grid has $(2k+1)\\times(2k+1)$ cells, with an edge between any two cells sharing a side. A near-perfect matching is a set of edges that covers every vertex exactly once except for a single unmatched vertex. Write $a(2k+1)$ for the total number of near-perfect matchings of the grid, with every possible position of the unmatched vertex included.\n\nFor every $k\\geq 0$, is there a nonnegative integer $c_k$ such that\n$$\na(2k+1)=2^k c_k \\qquad\\text{and}\\qquad c_k\\equiv 1\\pmod{8}?\n$$",
+      "title": "Kong’s modulo eight conjecture for near-perfect matchings of odd square grids"
+    },
+    "zh": {
+      "contribution": "arXiv:2502.05918v2 第 4 页猜想 1 问该商是否恒为模 8 余 1。Wang 定理 2.2 和第 8 节结合 v2 定理 3，再计入单格情形，覆盖所有非负整数 k。",
+      "credit": "Yong Kong 2006 年的工作是历史出处，其中提出了依 k 的奇偶而定的更强模 24 猜想。Seok Hyun Byun 与 Wayne Goddard 写出精确的模 8 猜想并给出归约。Qihang Wang 在 2026 年预印本中证明所需的额外定孔整除性，并据此得出总数的模 8 结论，DOI 10.5281/zenodo.22088828。归约使用 Tenner 的中心孔结果。",
+      "motivation": "奇边长正方形的单孔多米诺铺法与格子图的近完美匹配一一对应。Yong Kong 研究了遍历所有空位的总数。Byun 与 Goddard 证明该总数除以指定的二的幂后为奇整数。",
+      "statement": "设 $k$ 为非负整数。正方形网格有 $(2k+1)\\times(2k+1)$ 个格子，以格子为顶点，共边的格子之间连边。近完美匹配是一组边，恰有一个顶点未被覆盖，其余每个顶点恰被覆盖一次。记 $a(2k+1)$ 为该网格的近完美匹配总数，计入未匹配顶点位于任意格子的所有匹配。\n\n对每个 $k\\geq 0$，是否都存在非负整数 $c_k$，使得\n$$\na(2k+1)=2^k c_k ,\\qquad c_k\\equiv 1\\pmod{8}\n$$",
+      "title": "Kong 关于奇尺寸正方形网格近完美匹配总数的模八猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-070932-E04E-KongOddSquareMatchingCountModuloEight",
+  "review_scope": {
+    "boundary_cases": "At k=0, the sole deletion leaves the empty graph, whose unique perfect matching is empty, and the total and coefficient both equal 1. At k=1 no noncentral central-axis hole has the majority color. The center contributes 2 and the four corners contribute 4 each, so the total is 18 and the coefficient is 9. Ordinary grid boundaries have no wraparound, and minority-color deletions contribute zero.",
+    "correspondence": {
+      "conclusion": "For each k the target asks for a natural coefficient with total = 2 ^ k * coefficient and coefficient % 8 = 1. Because 2 ^ k is positive and the total is a count, this is exactly the factorization and congruence of Conjecture 1.",
+      "correspondence": "The English and Simplified Chinese statements both specify k ≥ 0, the odd side length, side-sharing adjacency, one unmatched vertex, the total over all hole positions, and the same two simultaneous conditions on c_k. The SHA-256 of the fixed Lean file matches the revision-7 coordinates, and the metadata Lean statement agrees byte for byte.",
+      "definitions": "The cell graph is the side-adjacency graph of the free-boundary square. The unmatched vertex of a near-perfect matching is unique, and deleting it gives a perfect matching of the remaining cells. The dependent sum counts the distinct hole and matching pairs. The edge set determines a spanning matching subgraph uniquely.",
+      "hypotheses": "Every k in ℕ is included, and the cells and all hole positions are quantified by the construction. The checkerboard restriction in the divisibility proof follows from the count being zero at minority-color holes.",
+      "reviewer": "site-review-L4QhE5v0pROi59USoBhdJgODXlSNXirN5pCkI7arKRY",
+      "scope": "The target is the total modulo-8 statement on odd square grids. Kong’s stronger modulo-24 and squarefreeness assertions, arbitrary rectangles, and a uniform extra divisibility claim for arbitrary fixed holes are outside its scope. The revision-7 source text and citation roles record the historical source, the precise formulation and the later solution.",
+      "source_statement": "Byun–Goddard, arXiv:2502.05918v2, §2 p. 4, Conjecture 1, with the near-perfect matching definition on p. 1 and the total and fixed-hole counts on pp. 2–3. The revision-7 README and both corrected metadata translations agree on the statement and its source. The PDF typography confirms the superscript k on 2 and the subscript k on c, which are flattened by the fixed transcription."
+    },
+    "dependencies": "The Lean statement uses Mathlib.Combinatorics.SimpleGraph.Matching and Mathlib.SetTheory.Cardinal.Finite. The literature solution uses Wang Theorem 2.2 (p. 2), its application in §8 (p. 6), and Byun–Goddard v2 Theorem 3 (pp. 5–6), which uses Tenner’s central result and Byun–Goddard’s fixed-hole divisibility. The source and formal statement were reviewed statically.",
+    "domains": "The side length 2k+1 is positive for k in ℕ. Coordinates in Fin (2*k+1) run from zero to 2k, equivalent by translation to one-based board coordinates. Holes range over all cells and matching subgraphs use the punctured graph’s finite vertex type.",
+    "nonvacuity": "The vertex sets and sets of subgraphs are finite, so Nat.card gives the actual cardinality. Each board admits a near-perfect matching by pairing consecutive cells in the first 2k rows vertically, then pairing consecutive cells horizontally in the last row except for one corner. The universal statement has an actual matching count at every k.",
+    "preparer": "site-publication-baa1912f9b5a4e1a3a75e41e6959ca98a818c475",
+    "reviewer": "site-review-L4QhE5v0pROi59USoBhdJgODXlSNXirN5pCkI7arKRY",
+    "source_sha256": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28",
+    "target_digest": "fb145bb4d20c64db3c8e083c67c9694f391f4775d4e513e81a8141edf7e98d1b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seok Hyun Byun",
+      "Wayne Goddard"
+    ],
+    "locator": "arXiv:2502.05918v2, Section 2, p. 4, Conjecture 1. The numbered statement follows the discussion of Yong Kong’s earlier conjectures.",
+    "path": "README.md",
+    "prior_credit": "Yong Kong’s earlier work is the historical source. Byun and Goddard wrote the exact modulo-eight question and gave the reduction in Theorem 3. In his independent 2026 paper, Qihang Wang supplied the required extra fixed-hole divisibility in Theorem 2.2 and applied the reduction in Section 8.",
+    "revision": "baa1912f9b5a4e1a3a75e41e6959ca98a818c475",
+    "sha256": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28"
+  },
+  "source_digest": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28",
+  "sources": {
+    "README.md": {
+      "sha256": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Matching\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    let Cell := Fin (2 * k + 1) × Fin (2 * k + 1)\n    let puncturedGrid (hole : Cell) : SimpleGraph {v : Cell // v ≠ hole} :=\n      { Adj := fun a b =>\n          (a.val.1.val = b.val.1.val ∧\n            (a.val.2.val + 1 = b.val.2.val ∨ b.val.2.val + 1 = a.val.2.val)) ∨\n          (a.val.2.val = b.val.2.val ∧\n            (a.val.1.val + 1 = b.val.1.val ∨ b.val.1.val + 1 = a.val.1.val))\n        symm.symm := by\n          intro a b hadj\n          rcases hadj with ⟨hsame, hnext⟩ | ⟨hsame, hnext⟩\n          · exact Or.inl ⟨hsame.symm, hnext.symm⟩\n          · exact Or.inr ⟨hsame.symm, hnext.symm⟩\n        loopless.irrefl := by\n          intro a\n          simp }\n    let total := Nat.card (Σ hole : Cell,\n      {matching : (puncturedGrid hole).Subgraph // matching.IsPerfectMatching})\n    ∃ coefficient : ℕ, total = 2 ^ k * coefficient ∧ coefficient % 8 = 1\n",
+    "state": "preparing",
+    "target_digest": "fb145bb4d20c64db3c8e083c67c9694f391f4775d4e513e81a8141edf7e98d1b"
+  },
+  "target_id": "proposition"
+}
