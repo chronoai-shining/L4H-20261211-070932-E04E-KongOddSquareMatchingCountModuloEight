@@ -24,6 +24,30 @@
           "value": "该猜想给出每个奇尺寸正方形网格的近完美匹配总数除以指定二的幂后的模八余数，加强了 Byun 与 Goddard 已证的奇性结论。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=0, the sole deletion leaves the empty graph, whose unique perfect matching is empty, and the total and coefficient both equal 1. At k=1 no noncentral central-axis hole has the majority color. The center contributes 2 and the four corners contribute 4 each, so the total is 18 and the coefficient is 9. Ordinary grid boundaries have no wraparound, and minority-color deletions contribute zero.",
+        "correspondence": {
+          "conclusion": "For each k the target asks for a natural coefficient with total = 2 ^ k * coefficient and coefficient % 8 = 1. Because 2 ^ k is positive and the total is a count, this is exactly the factorization and congruence of Conjecture 1.",
+          "correspondence": "The English and Simplified Chinese statements both specify k ≥ 0, the odd side length, side-sharing adjacency, one unmatched vertex, the total over all hole positions, and the same two simultaneous conditions on c_k. The SHA-256 of the fixed Lean file matches the revision-7 coordinates, and the metadata Lean statement agrees byte for byte.",
+          "definitions": "The cell graph is the side-adjacency graph of the free-boundary square. The unmatched vertex of a near-perfect matching is unique, and deleting it gives a perfect matching of the remaining cells. The dependent sum counts the distinct hole and matching pairs. The edge set determines a spanning matching subgraph uniquely.",
+          "hypotheses": "Every k in ℕ is included, and the cells and all hole positions are quantified by the construction. The checkerboard restriction in the divisibility proof follows from the count being zero at minority-color holes.",
+          "reviewer": "site-review-L4QhE5v0pROi59USoBhdJgODXlSNXirN5pCkI7arKRY",
+          "scope": "The target is the total modulo-8 statement on odd square grids. Kong’s stronger modulo-24 and squarefreeness assertions, arbitrary rectangles, and a uniform extra divisibility claim for arbitrary fixed holes are outside its scope. The revision-7 source text and citation roles record the historical source, the precise formulation and the later solution.",
+          "source_statement": "Byun–Goddard, arXiv:2502.05918v2, §2 p. 4, Conjecture 1, with the near-perfect matching definition on p. 1 and the total and fixed-hole counts on pp. 2–3. The revision-7 README and both corrected metadata translations agree on the statement and its source. The PDF typography confirms the superscript k on 2 and the subscript k on c, which are flattened by the fixed transcription."
+        },
+        "dependencies": "The Lean statement uses Mathlib.Combinatorics.SimpleGraph.Matching and Mathlib.SetTheory.Cardinal.Finite. The literature solution uses Wang Theorem 2.2 (p. 2), its application in §8 (p. 6), and Byun–Goddard v2 Theorem 3 (pp. 5–6), which uses Tenner’s central result and Byun–Goddard’s fixed-hole divisibility. The source and formal statement were reviewed statically.",
+        "domains": "The side length 2k+1 is positive for k in ℕ. Coordinates in Fin (2*k+1) run from zero to 2k, equivalent by translation to one-based board coordinates. Holes range over all cells and matching subgraphs use the punctured graph’s finite vertex type.",
+        "evidence": {
+          "audit_sha256": "997aaf477bb25b406d2976f09ffb31367a5116685521cf853d66f9e5b85fbbe7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66d27ebcbd24f851f217855df42b82c96a032367b17727a908d4f75941a0b839"
+        },
+        "nonvacuity": "The vertex sets and sets of subgraphs are finite, so Nat.card gives the actual cardinality. Each board admits a near-perfect matching by pairing consecutive cells in the first 2k rows vertically, then pairing consecutive cells horizontally in the last row except for one corner. The universal statement has an actual matching count at every k.",
+        "preparer": "site-publication-baa1912f9b5a4e1a3a75e41e6959ca98a818c475",
+        "reviewer": "site-review-L4QhE5v0pROi59USoBhdJgODXlSNXirN5pCkI7arKRY",
+        "source_sha256": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28",
+        "target_digest": "fb145bb4d20c64db3c8e083c67c9694f391f4775d4e513e81a8141edf7e98d1b"
+      },
       "source": {
         "authors": [
           "Seok Hyun Byun",
@@ -35,7 +59,7 @@
         "revision": "baa1912f9b5a4e1a3a75e41e6959ca98a818c475",
         "sha256": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fb145bb4d20c64db3c8e083c67c9694f391f4775d4e513e81a8141edf7e98d1b"
     }
   }
