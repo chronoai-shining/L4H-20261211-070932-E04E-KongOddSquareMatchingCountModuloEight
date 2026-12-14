@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The side length at k=0 is 1 and the count is 1, giving coefficient 1.",
+      "clause": "universal-k",
+      "conclusion": "The statement applies to each odd square.",
+      "definitions": "Every positive odd side length has a unique form 2k+1 with k in ℕ.",
+      "dependencies": "Byun–Goddard v2 §2 p. 4 gives the all-k question. The k=0 case closes the lower endpoint of Wang’s range.",
+      "hypotheses": "No extra parity, positivity of k, or size condition appears in the candidate.",
+      "nonvacuity": "Every k specifies a nonempty board, including the one-cell board.",
+      "quantifiers": "The p. 4 Conjecture 1 says ‘For all k,’ in the setting of odd square side length 2k+1. The target quantifies every k in ℕ.",
+      "scope_and_credit": "The quantifier is from Byun and Goddard’s exact modulo-8 formulation. The revision-7 bilingual statements both make k ≥ 0 explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the product has one element. The outermost rows and columns belong to the board for all k.",
+      "clause": "odd-square",
+      "conclusion": "Each counted object uses the square of side 2k+1.",
+      "definitions": "The product of the two finite coordinate types represents the cells of the square named on p. 2.",
+      "dependencies": "Byun–Goddard v2 §2 p. 2 defines the square total. Wang p. 2 uses the same board with one-based coordinates.",
+      "hypotheses": "The dimensions are equal, odd and positive.",
+      "nonvacuity": "The cell type has (2k+1)^2 elements and contains a corner for every k.",
+      "quantifiers": "For each k, both coordinates range over Fin (2*k+1).",
+      "scope_and_credit": "The English and Chinese size formulas and the Lean cell type describe the same board in Byun–Goddard’s square question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite sides do not wrap around. The one-cell board has no edges and deletion leaves no vertices.",
+      "clause": "side-adjacency",
+      "conclusion": "Edges correspond exactly to placements of an individual domino on remaining cells.",
+      "definitions": "A row or column is unchanged and the other natural coordinate differs by one. This is side-sharing adjacency used for the domino correspondence on p. 1 and stated as Manhattan distance one in Wang §2.",
+      "dependencies": "The coordinate definition provides symmetry and irreflexivity in the SimpleGraph used by the target.",
+      "hypotheses": "The coordinates are bounded by the board and the punctured vertices exclude the selected hole.",
+      "nonvacuity": "The grid is explicitly constructed for each k. For k ≥ 1 it has side-sharing pairs.",
+      "quantifiers": "Each adjacency test is on two vertices of the punctured square.",
+      "scope_and_credit": "Both languages specify shared sides and the same ordinary free-boundary graph as the articles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only hole at k=0 leaves the empty graph, whose empty perfect matching is unique.",
+      "clause": "fixed-hole",
+      "conclusion": "Deletion implements the fixed-hole correspondence and preserves each matching’s edge set.",
+      "definitions": "Byun–Goddard v2 p. 3 identifies near-perfect matchings with specified hole h with perfect matchings after deleting h. Adding h back as the unique unmatched vertex is the inverse operation.",
+      "dependencies": "The p. 1 near-perfect matching definition and p. 3 deletion correspondence justify the use of Mathlib’s perfect-matching predicate.",
+      "hypotheses": "A hole may be any cell. Checkerboard imbalance forces zero perfect matchings after a minority-color deletion.",
+      "nonvacuity": "In every size, at least the corner-hole graph admits a domino tiling.",
+      "quantifiers": "For each chosen hole h the vertex subtype contains exactly the cells other than h.",
+      "scope_and_credit": "The candidate retains all hole positions. Wang’s admissible central-axis holes are proof inputs to the reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Impossible holes contribute no pairs. Rotated or reflected matchings with distinct hole or edge data are counted separately.",
+      "clause": "total-count",
+      "conclusion": "The cardinality is a(2k+1), including every position individually, as in the orbit contributions on p. 4 and the definition on p. 2.",
+      "definitions": "A perfect matching is a spanning matching subgraph of the punctured graph, uniquely determined by its edges. Nat.card counts distinct hole and matching pairs.",
+      "dependencies": "The fixed-hole bijection partitions the source matchings by their unique unmatched vertex. The imports provide the subgraph matching predicate and Nat.card.",
+      "hypotheses": "Finite vertex, edge and subgraph choices make the counted type finite.",
+      "nonvacuity": "The empty matching contributes one pair at k=0, and a corner-hole tiling gives a pair at every k.",
+      "quantifiers": "The dependent sum ranges over every hole and over every perfect matching of its punctured graph.",
+      "scope_and_credit": "The English and Chinese texts both describe the total over all positions. Symmetry is used in the literature proof to compute orbit contributions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is 1 at k=0 and 9 at k=1. In both cases its residue modulo 8 is 1.",
+      "clause": "factorization-and-residue",
+      "conclusion": "The two conjuncts are simultaneously required for the same coefficient, exactly as in the printed Conjecture 1 and the two revision-7 formulas.",
+      "definitions": "The product uses 2 to the power k. The remainder condition on the natural coefficient expresses congruence to 1 modulo 8.",
+      "dependencies": "Wang Theorem 2.2 and §8 plus Byun–Goddard v2 Theorem 3 give the result for k ≥ 1. The empty matching gives k=0.",
+      "hypotheses": "The total is a nonnegative integer and 2^k is positive. A coefficient satisfying the displayed factorization is necessarily nonnegative.",
+      "nonvacuity": "For each k a coefficient is uniquely determined by the factorization. The literature argument establishes both its integrality and its residue.",
+      "quantifiers": "For every k, there is a coefficient in ℕ depending on k.",
+      "scope_and_credit": "Kong is credited with the historical precursor. Byun and Goddard are credited for the precise mod-8 formulation and reduction, and Wang for completing the needed divisibility and applying the reduction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66d27ebcbd24f851f217855df42b82c96a032367b17727a908d4f75941a0b839",
+  "repository": "lean4human/L4H-20261211-070932-E04E-KongOddSquareMatchingCountModuloEight",
+  "reviewer_operation": "site-review-L4QhE5v0pROi59USoBhdJgODXlSNXirN5pCkI7arKRY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Byun–Goddard v2 p. 4 states Conjecture 1 for every k. Its Theorem 3 on pp. 5–6 assumes 2^(k+1) divisibility at each noncentral hole on the middle row or column. Wang p. 2 Theorem 2.2 proves precisely this for admissible holes for k ≥ 1, with all remaining axis holes contributing 0 by checkerboard imbalance. Section 8 on p. 6 explicitly draws the total-count consequence. Wang cites the reduction as Theorem 2.4, and the hypothesis and conclusion identify it with Theorem 3 in the fixed arXiv v2. In that reduction the central count is 2^k times an odd square, so its normalized residue is 1. Noncentral diagonal orbits have four holes with the extra factor from Theorem 3’s own reflection argument, noncentral middle-axis orbits have four holes with Wang’s extra factor, and other orbits have eight holes with the baseline 2^k factor of Byun–Goddard Theorem 1. Each noncentral orbit therefore contributes a multiple of 2^(k+3). The single-cell board at k=0 has one empty matching after deletion and coefficient 1. This proves both conjuncts for every k in the target. The fixed Wang PDF matches the file checksum in Zenodo record 22088828. Both fixed transcriptions match the layout-preserving extraction from their PDFs exactly.",
+  "source_digest": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28",
+  "target_id": "proposition"
+}
