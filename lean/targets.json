@@ -29,11 +29,11 @@
           "Seok Hyun Byun",
           "Wayne Goddard"
         ],
-        "locator": "Section Two, page four, Conjecture One of the June 2025 arXiv revision, where Byun and Goddard explicitly formulate the modulo-eight statement as a consequence of Yong Kong’s stronger conjecture.",
+        "locator": "arXiv:2502.05918v2, Section 2, p. 4, Conjecture 1. The numbered statement follows the discussion of Yong Kong’s earlier conjectures.",
         "path": "README.md",
-        "prior_credit": "Yong Kong posed the stronger modulo-twenty-four conjecture in 2006. Byun and Goddard explicitly formulated the weaker modulo-eight statement as Conjecture One, established oddness and gave the reduction in Theorem Three. Qihang Wang proved the additional fixed-hole divisibility and its implication for the weaker congruence.",
-        "revision": "bbf5481f94e08200ae25ef2498e3f59690a66898",
-        "sha256": "da1be6f07f2ee8fae7f33242bc1fc9e6c3572604fa7253e341a24d5b54bd844d"
+        "prior_credit": "Yong Kong’s earlier work is the historical source. Byun and Goddard wrote the exact modulo-eight question and gave the reduction in Theorem 3. In his independent 2026 paper, Qihang Wang supplied the required extra fixed-hole divisibility in Theorem 2.2 and applied the reduction in Section 8.",
+        "revision": "baa1912f9b5a4e1a3a75e41e6959ca98a818c475",
+        "sha256": "ee10bafc679c01f626a65e045fb2daf984b5586fb8528bbcf48cf22b53f44e28"
       },
       "state": "preparing",
       "target_digest": "fb145bb4d20c64db3c8e083c67c9694f391f4775d4e513e81a8141edf7e98d1b"
